@@ -254,7 +254,7 @@ const ADDITIONAL_SERVICE_DETAILS = {
 };
 
 // Replace this sample number with your WhatsApp number in international format.
-const WHATSAPP_PHONE = "6281234567890";
+const WHATSAPP_PHONE = "6289678712427";
 
 export default function DetailServices() {
   const { serviceSlug } = useParams();
@@ -267,20 +267,20 @@ export default function DetailServices() {
 
   if (!service) {
     return (
-      <div className="min-h-screen bg-[#0e0f10] font-['Inter'] text-white">
-        <Header activeSection="home" />
+      <div className="min-h-screen bg-[#faf4ee] font-['Inter'] text-[#351e13]">
+        <Header activeSection="home" variant="brand" />
         <main className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
           <h1 className="font-['Barlow_Condensed'] text-3xl font-bold uppercase">
             Service not found
           </h1>
           <Link
             to="/#services"
-            className="mt-6 inline-block text-sm text-[#f85a00] hover:text-white"
+            className="mt-6 inline-block text-sm text-[#d45f00] transition hover:text-[#351e13]"
           >
             Back to services
           </Link>
         </main>
-        <Footer logoSrc="../assets/senopati-logo.jpeg" />
+        <Footer logoSrc="../assets/senopati-logo.jpeg" variant="light" />
       </div>
     );
   }
@@ -292,14 +292,14 @@ export default function DetailServices() {
     "https://wa.me/" + WHATSAPP_PHONE + "?text=" + whatsappMessage;
 
   return (
-    <div className="min-h-screen bg-[#0e0f10] font-['Inter'] text-white antialiased">
+    <div className="min-h-screen bg-[#faf4ee] font-['Inter'] text-[#351e13] antialiased">
       <style>{FONTS}</style>
-      <Header activeSection="home" />
+      <Header activeSection="home" variant="brand" />
 
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-12 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
         <Link
           to="/#services"
-          className="inline-flex items-center gap-2 text-[11px] text-white/55 transition hover:text-[#f85a00]"
+          className="inline-flex items-center gap-2 text-[12px] font-bold text-[#715847] transition hover:text-[#d45f00]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to services
@@ -309,13 +309,13 @@ export default function DetailServices() {
           <img
             src={taxPlanningPhoto}
             alt={service.title + " service"}
-            className="h-[150px] w-full rounded-2xl object-cover grayscale sm:h-[145px] md:h-[160px] lg:h-[175px]"
+            className="h-[150px] w-full rounded-xl object-cover grayscale shadow-sm ring-1 ring-[#4a2b1b]/15 sm:h-[145px] md:h-[160px] lg:h-[175px]"
           />
           <div>
             <h1 className="font-['Barlow_Condensed'] text-2xl font-semibold uppercase tracking-wide sm:text-[27px]">
               {service.title}
             </h1>
-            <p className="mt-2 max-w-[700px] text-[11px] leading-[1.7] text-white/60 sm:text-xs">
+            <p className="mt-2 max-w-[700px] text-[11px] leading-[1.7] text-[#715847] sm:text-xs">
               {service.description}
             </p>
           </div>
@@ -326,15 +326,15 @@ export default function DetailServices() {
             {service.checklistTitle}
           </h2>
           {service.checklistNote && (
-            <p className="mx-auto mt-2 max-w-2xl text-center text-[10px] leading-5 text-white/50">
+            <p className="mx-auto mt-2 max-w-2xl text-center text-[10px] leading-5 text-[#715847]">
               {service.checklistNote}
             </p>
           )}
 
-          <div className="mt-5 overflow-x-auto rounded-md border border-[#20242a] bg-black sm:mt-6">
+          <div className="mt-5 overflow-x-auto rounded-lg border border-[#4a2b1b]/20 bg-white/80 shadow-sm sm:mt-6">
             <table className="w-full min-w-[660px] border-collapse text-left text-[10px]">
               <thead>
-                <tr className="border-b border-[#20242a] text-[9px] font-medium uppercase tracking-wide text-white/65">
+                <tr className="border-b border-[#4a2b1b]/15 text-[9px] font-medium uppercase tracking-wide text-[#715847]">
                   <th className="w-12 px-3 py-2.5 sm:px-4">No</th>
                   <th className="w-24 px-2 py-2.5 sm:w-28 sm:px-3">Type</th>
                   <th className="px-2 py-2.5 sm:px-3">Requirement name</th>
@@ -347,9 +347,9 @@ export default function DetailServices() {
                 {service.documents.map((document, index) => (
                   <tr
                     key={document.name}
-                    className="border-b border-[#20242a] last:border-0"
+                    className="border-b border-[#4a2b1b]/15 last:border-0"
                   >
-                    <td className="px-3 py-2.5 text-center text-white/85 sm:px-4">
+                    <td className="px-3 py-2.5 text-center text-[#351e13] sm:px-4">
                       {index + 1}
                     </td>
                     <td className="px-2 py-2.5 sm:px-3">
@@ -357,14 +357,14 @@ export default function DetailServices() {
                         className={
                           "inline-flex rounded-md px-2 py-1 text-[9px] " +
                           (document.type === "Mandatory"
-                            ? "bg-[#f85a00] text-white"
-                            : "bg-[#42434b] text-white/90")
+                            ? "bg-[#f36d00] text-white"
+                            : "bg-[#eee8e1] text-[#715847]")
                         }
                       >
                         {document.type}
                       </span>
                     </td>
-                    <td className="px-2 py-2.5 leading-4 text-white/85 sm:px-3">
+                    <td className="px-2 py-2.5 leading-4 text-[#3b2619] sm:px-3">
                       {document.name}
                     </td>
                     <td className="px-2 py-2.5 text-center sm:px-3">
@@ -372,10 +372,10 @@ export default function DetailServices() {
                         type="button"
                         title={document.info}
                         aria-label={"Info: " + document.name}
-                        className="inline-flex items-center gap-1 rounded-md border border-white/15 px-2 py-1 text-[9px] text-[#f07845] transition hover:border-[#f85a00] hover:text-[#ff946b]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#4a2b1b]/20 px-2 py-1 text-[9px] text-[#d45f00] transition hover:border-[#f36d00] hover:bg-[#fff3e8]"
                       >
                         <Info
-                          className="h-3 w-3 fill-[#f85a00] text-black"
+                          className="h-3 w-3 text-[#f36d00]"
                           aria-hidden="true"
                         />
                         Info
@@ -385,7 +385,7 @@ export default function DetailServices() {
                 ))}
               </tbody>
             </table>
-            <div className="flex min-w-[660px] items-center justify-between border-t border-[#20242a] px-3 py-2 text-[9px] text-white/65 sm:px-4">
+            <div className="flex min-w-[660px] items-center justify-between border-t border-[#4a2b1b]/15 px-3 py-2 text-[9px] text-[#715847] sm:px-4">
               <span>
                 Showing {service.documents.length} of {service.documents.length}{" "}
                 requirements
@@ -394,17 +394,17 @@ export default function DetailServices() {
             </div>
           </div>
 
-          <div className="mt-5 flex justify-center sm:mt-6">
+          <div className="mt-8 flex justify-center sm:mt-6">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1 bg-[#f85a00] px-4 font-['Barlow_Condensed'] text-[10px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#ff6c1a]"
+              className="inline-flex h-10 items-center gap-1 bg-[#f36d00] px-6 font-['Barlow_Condensed'] text-[15px] font-semibold uppercase tracking-wide text-white transition hover:bg-[#d95f00] border-0 rounded-md shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#f36d00]/50"
             >
               Consultation
               <FontAwesomeIcon
                 icon={faWhatsapp}
-                className="h-8 w-8"
+                className="h-12 w-12"
                 aria-hidden="true"
                 size="lg"
               />
@@ -413,7 +413,7 @@ export default function DetailServices() {
         </section>
       </main>
 
-      <Footer logoSrc="../assets/senopati-logo.jpeg" />
+      <Footer logoSrc="../assets/senopati-logo.png" variant="light" />
     </div>
   );
 }

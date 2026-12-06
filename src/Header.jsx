@@ -10,9 +10,10 @@ const NAV = [
   { label: "Contact", to: "/#contact", section: "contact" },
 ];
 
-export default function Header({ activeSection = "home" }) {
+export default function Header({ activeSection = "home", variant = "dark" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const isBrand = variant === "brand";
 
   useEffect(() => {
     if (!location.hash) return undefined;
@@ -54,14 +55,27 @@ export default function Header({ activeSection = "home" }) {
   };
 
   return (
-    <header className="relative z-50 border-b border-white/20 bg-black">
-      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-6 md:h-[94px] md:px-20">
+    <header
+      className={
+        "relative z-50 border-b " +
+        (isBrand
+          ? "border-[#6c2b08]/15 bg-[#f36d00] text-[#321b11]"
+          : "border-white/20 bg-black text-white")
+      }
+    >
+      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-6 md:h-[60px] md:px-20">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="font-['Barlow_Condensed'] text-[28px] font-bold tracking-wide text-white"
+          className={
+            "font-['Barlow_Condensed'] text-[28px] font-bold tracking-wide " +
+            (isBrand ? "text-[#321b11]" : "text-white")
+          }
         >
-          SENO<span className="text-[#f85a00]">PATI</span>
+          SENO
+          <span className={isBrand ? "text-white" : "text-[#f85a00]"}>
+            PATI
+          </span>
         </Link>
 
         <button
@@ -70,7 +84,12 @@ export default function Header({ activeSection = "home" }) {
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
           onClick={() => setMenuOpen((open) => !open)}
-          className="grid h-10 w-10 place-items-center border border-white/30 text-white transition hover:border-[#f85a00] hover:text-[#f85a00] md:hidden"
+          className={
+            "grid h-10 w-10 place-items-center border transition md:hidden " +
+            (isBrand
+              ? "border-[#321b11]/35 text-[#321b11] hover:border-white hover:text-white"
+              : "border-white/30 text-white hover:border-[#f85a00] hover:text-[#f85a00]")
+          }
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -79,7 +98,10 @@ export default function Header({ activeSection = "home" }) {
           id="primary-navigation"
           className={
             (menuOpen ? "flex" : "hidden") +
-            " absolute left-0 right-0 top-full z-50 flex-col gap-1 border-b border-white/20 bg-black px-6 py-3 font-['Barlow_Condensed'] text-[13px] font-medium uppercase tracking-wide shadow-xl md:static md:flex md:flex-row md:items-center md:gap-10 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+            " absolute left-0 right-0 top-full z-50 flex-col gap-1 border-b px-6 py-3 font-['Barlow_Condensed'] text-[13px] font-bold uppercase tracking-wide shadow-xl md:static md:flex md:flex-row md:items-center md:gap-10 md:border-0 md:bg-transparent md:p-0 md:shadow-none " +
+            (isBrand
+              ? "border-[#321b11]/20 bg-[#f36d00]"
+              : "border-white/20 bg-black")
           }
         >
           {NAV.map((item) => (
@@ -88,10 +110,17 @@ export default function Header({ activeSection = "home" }) {
               to={item.to}
               onClick={(event) => handleNavClick(event, item)}
               className={
-                "py-3 transition hover:text-[#f85a00] md:py-0 " +
+                "py-3 transition md:py-0 " +
+                (isBrand
+                  ? "hover:text-white "
+                  : "hover:text-[#f85a00] ") +
                 (activeSection === item.section
-                  ? "text-[#f85a00]"
-                  : "text-white")
+                  ? isBrand
+                    ? "text-white"
+                    : "text-[#f85a00]"
+                  : isBrand
+                    ? "text-[#321b11]"
+                    : "text-white")
               }
             >
               {item.label}
