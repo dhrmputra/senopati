@@ -17,12 +17,13 @@ export default function Footer({ logoSrc, variant = "dark" }) {
     <footer
       id="contact"
       className={
-        "border-t text-xs " +
+        "text-xs " +
         (isLight
           ? "border-[#4a2b1b]/20 bg-[#faf4ee]/55 text-[#715847]"
           : "border-white/15 bg-[#0b0c0d] text-white/50")
       }
     >
+       <hr className={isLight ? "border-[#4a2b1b]/20 w-[85%] m-auto" : "border-white/15"} />
       <div className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2.1fr_1.8fr_1fr_1fr]">
           <div>
