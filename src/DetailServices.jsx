@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Info } from "lucide-react";
-import taxPlanningPhoto from "../assets/tax-planning.png";
+import taxPlanningPhoto from "../assets/detail-service.jpeg";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -299,7 +299,7 @@ export default function DetailServices() {
       <main className="mx-auto w-full max-w-[1200px] px-5 pb-12 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
         <Link
           to="/#services"
-          className="inline-flex items-center gap-2 text-[12px] font-bold text-[#715847] transition hover:text-[#d45f00]"
+          className="inline-flex items-center gap-2 text-[12px] font-bold text-[#f36d00] transition-colors hover:text-[#d45f00] sm:text-[13px] lg:text-[14px]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Back to services
@@ -309,7 +309,7 @@ export default function DetailServices() {
           <img
             src={taxPlanningPhoto}
             alt={service.title + " service"}
-            className="h-[150px] w-full rounded-xl object-cover grayscale shadow-sm ring-1 ring-[#4a2b1b]/15 sm:h-[145px] md:h-[160px] lg:h-[175px]"
+            className="h-[150px] w-full rounded-xl object-cover shadow-sm ring-1 ring-[#4a2b1b]/15 sm:h-[145px] md:h-[160px] lg:h-[175px]"
           />
           <div>
             <h1 className="font-['Barlow_Condensed'] text-2xl font-semibold uppercase tracking-wide sm:text-[27px]">

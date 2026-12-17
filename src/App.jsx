@@ -4,7 +4,7 @@ import DetailServices from "./DetailServices.jsx";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/senopati/">
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/services/:serviceSlug" element={<DetailServices />} />

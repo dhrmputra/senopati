@@ -7,13 +7,17 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, Building2, CircleCheck, FileSearch, HardHat,
   Landmark, Lock, ShieldCheck, SlidersHorizontal, TrendingUp, Users,
 } from "lucide-react";
+import heroImage from "../assets/senopati-logo.png";
+import heroBackgroundImage from "../assets/senopati-bg.png";
+import mistImage from "../assets/senopati-mist.png";
+import mistWideImage from "../assets/senopati-mist-wide.png";
 
 const IMG = {
-  hero: "../assets/senopati-logo.png",
-  heroBackground: "../assets/senopati-bg.png",
-  logo: "../assets/senopati-logo.png",
-  mist: "../assets/senopati-mist.png",          // background tinggi (Services)
-  mistWide: "../assets/senopati-mist-wide.png", // background lebar (About, Advantages, Footer)
+  hero: heroImage,
+  heroBackground: heroBackgroundImage,
+  logo: heroImage,
+  mist: mistImage,
+  mistWide: mistWideImage,
 };
 
 /* true setelah loading screen tampil sekali. Reset otomatis saat halaman di-refresh,

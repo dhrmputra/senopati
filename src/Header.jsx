@@ -63,7 +63,7 @@ export default function Header({ activeSection = "home", variant = "dark" }) {
           : "border-white/20 bg-black text-white")
       }
     >
-      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-6 md:h-[60px] md:px-20">
+      <div className="relative mx-auto flex h-15 w-full max-w-[1440px] items-center justify-between px-6 md:h-[60px] md:px-20">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
@@ -87,8 +87,8 @@ export default function Header({ activeSection = "home", variant = "dark" }) {
           className={
             "grid h-10 w-10 place-items-center border transition md:hidden " +
             (isBrand
-              ? "border-[#321b11]/35 text-[#321b11] hover:border-white hover:text-white"
-              : "border-white/30 text-white hover:border-[#f85a00] hover:text-[#f85a00]")
+              ? "border-[white] text-[white] hover:border-white hover:text-white"
+              : "border-white text-white hover:border-[#f85a00] hover:text-[#f85a00]")
           }
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
